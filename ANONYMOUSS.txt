@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Facção GTA</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+
+    background: url('https://imgur.com/a/3osmGgl#BoEnmZp') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.85);
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.container {
+    background: #111;
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 350px;
+    margin: auto;
+    box-shadow: 0 0 20px #00ff88;
+}
+
+h1 {
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff88;
+}
+
+input, select, button {
+    width: 90%;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+}
+
+select {
+    background: #000;
+    color: #00ff88;
+}
+
+button {
+    background: #00ff88;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00cc66;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    background: #000;
+    padding: 10px;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="container">
+    <h1>💰 FACÇÃO</h1>
+
+    <input type="number" id="valor" placeholder="Digite o valor">
+
+    <select id="taxa">
+        <option value="0.25">Parceria (25%)</option>
+        <option value="0.30">Sem Parceria (30%)</option>
+        <option value="0.10">MAQUINA (10%)</option>
+        <option value="0.05">fACÇÃO (40%)</option>
+    </select>
+
+    <button onclick="calcular()">CALCULAR</button>
+
+    <div class="result" id="resultado"></div>
+</div>
+
+</div>
+
+<script>
+function calcular() {
+    let valor = parseFloat(document.getElementById("valor").value);
+    let taxa = parseFloat(document.getElementById("taxa").value);
+
+    if (isNaN(valor)) {
+        document.getElementById("resultado").innerHTML = "Digite um valor válido!";
+        return;
+    }
+
+    let desconto = valor * taxa;
+    let total = valor - desconto;
+
+    document.getElementById("resultado").innerHTML =
+        "💸 Taxa: R$ " + desconto.toFixed(2) +
+        "<br>💰 Recebe: R$ " + total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
